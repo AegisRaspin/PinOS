@@ -2,11 +2,11 @@
 
 ## Overview
 
-This guide documents the process of building  PinOS from its source repository using Archiso.
+This guide documents the process of building PinOS from its source repository using Archiso.
 
 PinOS is an experimental Arch Linux-based operating system currently in early development. The build process uses an Arch Linux environment to configure, generate and test the ISO image.
 
-As developemnt progresses, build instructions and requirements may change.
+As development progresses, build instructions and requirements may change.
 
 ## Requirements
 
@@ -32,35 +32,6 @@ The following packages are used:
 
 The current PinOS build targets the `x86_64` architecture. Other architectures are not currently supported. 
 
-## Repository Structure
-
-.
-├── archlive
-│   ├── airootfs
-│   ├── bootstrap_packages
-│   ├── efiboot
-│   ├── grub
-│   ├── packages.aarch64
-│   ├── packages.x86_64
-│   ├── pacman.conf
-│   ├── profiledef.sh
-│   └── syslinux
-├── branding
-│   ├── concepts
-│   ├── inkscape-svgs
-│   ├── pngs
-│   ├── README.md
-│   └── svgs
-├── CHANGELOG.md
-├── docs
-│   ├── BUILD-GUIDE.md
-│   ├── DECISIONS.md
-│   ├── ROADMAP.md
-│   └── SCOPE.md
-├── .gitignore
-└── README.md
-
-
 ## Build Environment Setup
 
 Before building PinOS, ensure that the host system is running Arch Linux and has the required build tools installed.
@@ -69,7 +40,7 @@ Before building PinOS, ensure that the host system is running Arch Linux and has
 
 Update the host system using Pacman:
 
-```
+```bash
 sudo pacman -Syu
 ```
 
@@ -77,7 +48,7 @@ sudo pacman -Syu
 
 Install the required packages:
 
-```
+```bash
 sudo pacman -S archiso git
 ```
 
@@ -90,7 +61,7 @@ QEMU is used to test the generated ISO without requiring physical installation m
 
 Install the required packages:
 
-```
+```bash
 sudo pacman -S qemu-desktop edk2-ovmf
 ```
 
@@ -101,28 +72,25 @@ sudo pacman -S qemu-desktop edk2-ovmf
 
 Clone the PinOS repository from GitHub using Git:
 
-```
+```bash
 git clone https://github.com/AegisRaspin/PinOS.git
 ```
 
 Navigate into the cloned repository:
 
-```
+```bash
 cd PinOS
 ```
 
 The repository contains the Archiso profile and everything needed to build PinOS, but ensure that the `archlive/` directory is present anyway. 
 
-## Building the ISO
-
-
-## Building the ISO
+## 5. Building the ISO
 
 Once the repository has been cloned and the build environment is prepared, the PinOS ISO can be generated using `mkarchiso`.
 
 From the root of the PinOS repository, run:
 
-```
+```bash
 mkarchiso -v -w work -o out archlive
 ```
 
@@ -147,10 +115,7 @@ Build times vary depending on hardware, network speed and package availability.
 
 When rebuilding PinOS, the existing working directory can be reused. For a fresh build, an empty working directory can be specified using the `-w` argument.
 
-## Testing the ISO
-
-
-## Testing the ISO
+## 6. Testing the ISO
 
 After a successful build, the generated PinOS ISO can be tested using QEMU.
 
@@ -170,7 +135,7 @@ The `-i` argument specifies the ISO image to boot.
 
 The `-u` argument can also be specified explicitly:
 
-```
+```bash
 run_archiso -u -i out/*.iso
 ```
 
@@ -178,7 +143,7 @@ run_archiso -u -i out/*.iso
 
 To test BIOS boot compatibility, use:
 
-```
+```bash
 run_archiso -b -i out/*.iso
 ```
 
@@ -197,4 +162,40 @@ Once PinOS has booted, verify that the following components work as expected:
 
 ## Troubleshooting
 
+### Package or Repository Errors
+
+If package installation fails:
+
+- Run `sudo pacman -Syu` and retry.
+- Check network connectivity. 
+- Verify `/etc/pacman.conf` and the repositories configured by the profile.
+- Remove stale packages or configuratiin files that conflict with the profile.
+
+### No ISO Was Generated
+
+Confirm that:
+
+- The command was run from the repository root.
+- The `archlive/profiledef.sh` file exists.
+- The build reported success.
+- The `out/` directory is writable.
+- There is sufficient disk space.
+
+```bash
+df -h .
+find out -maxdepth 1 -type f -name "*.iso" -ls
+```
+*This checks available disk space and searches the `out/` directory for generated ISO files.*
+
+### QEMU Boot Failure
+
+- Verify that the ISO exists and is readable.
+- Try explicitly selecting UEFI or BIOS mode.
+- Check QEMU diagostics printed by `run_archiso`.
+- Retest after a clean build.
+- Confirm that EDK2 firnware is installed for UEFI tests.
+
 ## Notes
+
+- The build profile is under active develpopment.
+- Package selection and system configuration may change.

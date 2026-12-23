@@ -11,6 +11,7 @@ bolt
 brltty
 btop
 btrfs-progs
+chafa
 clonezilla
 cloud-init
 cryptsetup
@@ -29,7 +30,6 @@ espeakup
 ethtool
 exfatprogs
 f2fs-tools
-fastfetch
 fatresize
 foot-terminfo
 fsarchiver
@@ -45,6 +45,7 @@ grub
 hdparm
 htop
 hyperv
+inetutils
 intel-ucode
 irssi
 iw
@@ -93,6 +94,7 @@ openconnect
 openpgp-card-tools
 openssh
 openvpn
+pacman-contrib
 partclone
 parted
 partimage
@@ -140,6 +142,7 @@ xfce4
 xfce4-goodies
 xl2tpd
 xorg-server
+xorg-xrandr
 zoxide
 zsh
 

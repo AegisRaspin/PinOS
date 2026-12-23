@@ -1,0 +1,9 @@
+#!/bin/bash
+
+WALLPAPER="/usr/share/backgrounds/pinos/pinos-live-desktop.png"
+
+for MONITOR in $(xrandr --query | awk '/ connected/{print $1}'); do
+	xfconf-query -c xfce4-desktop \
+		-p "/backdrop/screen0/monitor${MONITOR}/workspace0/last-image" \
+		--create -t string -s "$WALLPAPER"
+done

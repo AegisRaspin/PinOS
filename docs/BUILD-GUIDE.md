@@ -94,6 +94,14 @@ From the root of the PinOS repository, run:
 mkarchiso -v -w work -o out archlive
 ```
 
+Or, alternatively, the provided script in this repository (`build.sh`) does this automatically, also providing the time taken to generate the PinOS live ISO:
+
+```bash
+./build.sh
+```
+
+Make sure that `build.sh` is executable before running the above command, otherwise it will not work.
+
 ### Command Arguments
 
 | Argument | Description |

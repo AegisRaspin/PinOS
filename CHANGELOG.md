@@ -2,23 +2,22 @@
 
 All notable changes to PinOS will be documented here.
 
-## [Unreleased]
+## [0.2.0] - 23-12-2026
 
 ### Added
-- Initial PinOS branding assets.
-- Initial Package selection.
-- LightDM display manager support.
-- PinOS live user configuration.
-- British English locale and UK keyboard layout.
+- Native experimental `pinos` commands and `pinfetch` terminal application.
+- Added minimal build script to aid with development speed and efficiency.
+- PinOS live environment configuration (Wallpapers, `Adwaita-dark` for `lightdm-gtk-greeter`)
+- `hostname` utility (`inetutils`)
 
 ### Changed
-- Updated distribution identity in `/etc/os-release`.
-- Updated BIOS and UEFI boot menu branding.
+- Switched SquashFS compression from XZ to Zstandard (`zstd`) to significantly reduce build time and therefore aid with development.
+- Improved desktop integration and default configuration.
 
 ### Removed
-- TTY automatic login configuration.
+- `fastfetch` in `packages.x86_64`, temporarily.
 
-## [0.1.0] - 2026-11-28
+## [0.1.0] - 28-11-2026
 
 ### Added
 - XFCE desktop environment.
@@ -36,4 +35,22 @@ All notable changes to PinOS will be documented here.
 - Established the ISO build workflow.
 
 ### Removed
-- None. 
+- None.
+
+## [Unreleased]
+
+### Added
+- Initial PinOS branding assets.
+- Initial Package selection.
+- LightDM display manager support.
+- PinOS live user configuration.
+- British English locale and UK keyboard layout.
+
+### Changed
+- Updated distribution identity in `/etc/os-release`.
+- Updated BIOS and UEFI boot menu branding.
+
+### Removed
+- TTY automatic login configuration.
+
+

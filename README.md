@@ -3,9 +3,9 @@
 
 **PinOS** is an experimental, Arch Linux-based operating system built using [Archiso](https://gitlab.archlinux.org/archlinux/archiso).
 
-The project aims to explore Linux distribution development, system configuration, and the process of building and customising a Linux-based operating system.
+This project aims to create a stable development environment for Linux users who prioritise terminal experimentation, efficiency of their system and enjoy a sleek, minimal user interface. 
 
-PinOS is currently in early development, with its first prototype targeting a functional, lightweight desktop environment.
+PinOS is currently in its early development and prototyping stages.
 
 ## Features
 
@@ -18,6 +18,10 @@ The current prototype includes:
 - **Sudo** – Administrative privileges through the `wheel` group.
 - **Networking** – Network connectivity and DNS resolution.
 - **British English** – Configured `en_GB` locale.
+- **PinOS Utilities** - Experimental `pinos` commands and the `pinfetch` terminal application.
+- **Custom wallpaper** - PinOS-branded backgrounds (live environment), dynamically and automatically configured.
+- **Adwaita-dark** - Current default theme for `lightdm-gtk-greeter` login screen and optional desktop theme.
+- **inetutils** - Utilities such as `hostname`.
 
 ## System Information
 
@@ -30,7 +34,7 @@ The current prototype includes:
 | Display manager | LightDM |
 | Default shell | Zsh |
 | Locale | en_GB |
-| Release | 0.1.0 (prototype) |
+| Release | 0.2.0 (prototype) |
 
 ## Building
 
@@ -45,30 +49,7 @@ PinOS is built using Archiso on an Arch Linux host.
 
 ### Build instructions
 
-Clone the repository and enter the project directory:
-
-```
-git clone https://github.com/AegisRaspin/PinOS.git
-cd PinOS
-```
-
-Build the ISO using:
-
-```
-mkarchiso -v -w work -o out archlive
-```
-
-The generated ISO image will be placed in the `out/` directory.
-
-### Testing
-
-To test the generated ISO using QEMU:
-
-```
-run_archiso -i out/*.iso
-```
-
-For additional build and testing information, see the project documentation.
+Instructions for setting up the build environment and compiling PinOS can be found in the [Build Guide](https://github.com/AegisRaspin/PinOS/blob/main/docs/BUILD-GUIDE.md).
 
 ## Limitations
 

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=PinOS Wallpaper
+Comment=Set the default PinOS wallpaper
+Exec=/usr/local/bin/set-wallpaper
+Terminal=false
